@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>Уси - Десктоп Пет</title>
+<style>
+  html, body {
+    margin: 0;
+    padding: 0;
+    height: 100%;
+    font-family: Arial, sans-serif;
+  }
+
+  body {
+    background: #f0f0f0;
+    color: #222;
+    position: relative;
+    overflow: hidden;
+    transition: background-color 0.4s ease, color 0.4s ease;
+  }
+
+  body.dark-theme {
+    background: #1a1a1a;
+    color: #eee;
+  }
+
+  .bg-usa {
+    position: fixed;
+    left: 0;
+    bottom: 0;
+    height: 80vh;
+    width: 95vw;
+    object-fit: contain;
+    object-position: left bottom;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .title-img {
+    position: fixed;
+    left: 70%;
+    top: clamp(42vh, calc(22vh + 20vw), 58vh);
+    transform: translate(-50%, calc(-100% - 30px));
+    width: 30vw;
+    max-width: 320px;
+    z-index: 1;
+    pointer-events: none;
+    transition: filter 0.4s ease;
+  }
+
+  body.dark-theme .title-img {
+    filter: invert(1);
+  }
+
+  .download-block {
+    position: fixed;
+    left: 50%;
+    top: clamp(42vh, calc(22vh + 20vw), 58vh);
+    transform: translateX(-50%);
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .download-btn {
+    display: inline-block;
+    transition: transform 0.2s;
+    text-decoration: none;
+  }
+
+  .download-btn:hover {
+    transform: scale(1.05);
+  }
+
+  #btnImg {
+    width: 60vw;
+    max-width: 640px;
+    display: block;
+    transition: opacity 0.4s ease;
+  }
+
+  .phone-warning {
+    display: none;
+    margin-top: 4px;
+    text-align: center;
+    font-size: 13px;
+    font-weight: bold;
+    line-height: 1.3;
+    color: #fff;
+  }
+
+  .theme-toggle {
+    position: fixed;
+    top: 15px;
+    right: 15px;
+    z-index: 2;
+    background: rgba(0,0,0,0.1);
+    color: inherit;
+    border: 1px solid currentColor;
+    border-radius: 6px;
+    padding: 8px 14px;
+    font-size: 14px;
+    cursor: pointer;
+    transition: background-color 0.4s ease, color 0.4s ease, border-color 0.4s ease;
+  }
+
+  body.dark-theme .theme-toggle {
+    background: rgba(255,255,255,0.15);
+    color: #eee;
+    border-color: #eee;
+  }
+
+  body.is-phone .bg-usa {
+    left: 0;
+    bottom: 0;
+    width: 100vw;
+    height: 100vh;
+    object-fit: fill;
+    object-position: center;
+    opacity: 1;
+    filter: none;
+  }
+
+  body.is-phone .phone-warning {
+    display: block;
+  }
+</style>
+</head>
+<body>
+
+  <img src="usa.png" alt="" class="bg-usa">
+  <img src="usatxt.png" alt="Уси - Десктоп Пет" class="title-img">
+
+  <div class="download-block">
+    <a class="download-btn" href="Уся не США.zip" download>
+      <img id="btnImg" src="skatat2.png" alt="Скачать">
+    </a>
+    <div class="phone-warning">
+      Зачем ты зашел с телефона?<br>
+      это для пк!
+    </div>
+  </div>
+
+  <button class="theme-toggle" id="themeBtn" onclick="toggleTheme()">Тёмная тема</button>
+
+<script>
+  (function () {
+    var ua = navigator.userAgent || '';
+    var isPhone = /Android|iPhone|iPad|iPod|Mobile|Windows Phone|Opera Mini|IEMobile/i.test(ua);
+    if (!isPhone && ('ontouchstart' in window) && Math.min(screen.width, screen.height) < 600) {
+      isPhone = true;
+    }
+    if (isPhone) document.body.classList.add('is-phone');
+  })();
+
+  var btn = document.getElementById('themeBtn');
+  var btnImg = document.getElementById('btnImg');
+
+  function applyTheme(dark) {
+    if (dark) {
+      document.body.classList.add('dark-theme');
+      btnImg.src = 'skatat.png';
+      btn.textContent = 'Светлая тема';
+    } else {
+      document.body.classList.remove('dark-theme');
+      btnImg.src = 'skatat2.png';
+      btn.textContent = 'Тёмная тема';
+    }
+  }
+
+  var systemDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+  applyTheme(systemDark);
+
+  function toggleTheme() {
+    var isDark = document.body.classList.contains('dark-theme');
+    applyTheme(!isDark);
+  }
+</script>
+
+</body>
+</html>
